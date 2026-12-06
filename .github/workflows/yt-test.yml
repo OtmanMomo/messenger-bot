@@ -1,0 +1,17 @@
+name: yt-test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: try download
+        run: |
+          curl -sL -o yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux
+          chmod +x yt-dlp
+          if ./yt-dlp --js-runtimes node -f "18/b[height<=360][ext=mp4]" --no-playlist -o test.mp4 "https://www.youtube.com/watch?v=LrNvF8gcJPM"; then
+            ls -la test.mp4
+            echo "DOWNLOAD_OK"
+          else
+            echo "DOWNLOAD_FAIL"
+          fi
